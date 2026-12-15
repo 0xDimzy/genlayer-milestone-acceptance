@@ -42,6 +42,24 @@ Design choices worth noting:
   deployment should name a distinct worker — client and worker addresses
   are recorded transparently either way.
 
+## Live deployment
+
+- **Studionet contract:** `0x316B6DeF7EA2431cB655Ce53DC8c5f911d47417a`
+- **Explorer:** https://explorer-studio.genlayer.com/address/0x316B6DeF7EA2431cB655Ce53DC8c5f911d47417a
+- **Deploy tx:** `0x0e027f3a0eb3452da40bc18bc321d6b1a242b5f6f3370727388843c21c13f2b7`
+- **Constructor:** `registry_name="Grant milestones"`, `max_milestones=20`,
+  `max_attempts=3`
+
+Live test, all transactions finalized:
+
+1. Milestone "Registry v1" opened with 3 criteria
+   (tx `0x9bc424194805ea0759e9e0d86e7331902f62efd2a87a4032e61d6b21d053303c`).
+2. Weak delivery rejected by validators: `met=false`, failed criteria
+   `[2, 3]`
+   (tx `0x5c7b97540f8eca2c82c32af693e5a09a7fe65d19118910c6948da78615803dc6`).
+3. Resubmission accepted, `attempts_used=2`
+   (tx `0xb8e7cd3da7b7ae1f12b7a31c9a81958c4c0fc9d9d7d07ca0e5a49b0c9980f859`).
+
 ## Deploy in Studio
 
 1. Open [studio.genlayer.com](https://studio.genlayer.com), upload
